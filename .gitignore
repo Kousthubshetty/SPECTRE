@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+#test video
+test-videos/
+
 # Next.js
 .next/
 out/
