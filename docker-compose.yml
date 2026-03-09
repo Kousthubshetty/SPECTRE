@@ -1,0 +1,36 @@
+services:
+  spectre:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: spectre
+    ports:
+      - "3000:3000"
+    volumes:
+      # Config directory — edit master-config.json here to set paths and credentials
+      - ./config:/app/config
+
+      # Thumbnails — writable so you can add thumbnail images
+      - ./public/thumbnails:/app/public/thumbnails
+
+      # -----------------------------------------------------------------------
+      # Video directories — edit these to match your actual video folder paths.
+      # The left side is the path on your HOST machine.
+      # The right side is the path INSIDE the container (must match videoFolders
+      # in config/master-config.json).
+      # -----------------------------------------------------------------------
+      - /path/to/your/videos:/media/videos:ro
+
+      # Add more video mounts as needed, for example:
+      # - /path/to/anime:/media/anime:ro
+      # - /path/to/movies:/media/movies:ro
+
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/videos"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

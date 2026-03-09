@@ -1,0 +1,10 @@
+{
+  "videoFolders": [
+    "/Users/kousthubshetty/development/spectre/test-videos"
+  ],
+  "metadataPath": "config/video-metadata.json",
+  "admin": {
+    "username": "admin",
+    "password": "admin123"
+  }
+}
